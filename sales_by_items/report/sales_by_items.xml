@@ -1,0 +1,96 @@
+<odoo>
+    <template id="cyb_sale_pdf_report">
+        <t t-call="web.external_layout">
+            <main>
+                <div class="page">
+                    <section class="section">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-12">
+                                    <table class="table"
+                                           style="width:100%; font-family:sans-serif;">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align:left;padding-left:10px; width:37%;height:auto;">
+                                                    Description
+                                                </th>
+                                                <th style="text-align:right; width:13%;height:auto;">Average Price</th>
+                                                <th style="text-align:right; width:13%;height:auto;">Total Qty Sold</th>
+                                                <th style="text-align:right; width:13%;height:auto;">Margin</th>
+                                                <th style=" text-align:right;width:13%;height:auto;">SKU</th>
+                                                <th style="text-align:right; width:13%;height:auto;">Total Sales</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="docs" t-as="product">
+                                                <t t-set="sale_lines"
+                                                   t-value="env['sale.order.line'].search([
+                                                       ('state', 'in', ['sale', 'done']),
+                                                       ('product_id','=', product.id)
+                                                   ])"/>
+
+
+                                                <t t-set="total_sold_qty"
+                                                   t-value="sum(sale_lines.mapped('product_uom_qty'))"/>
+                                                <t t-set="total_amount"
+                                                   t-value="sum(sale_lines.mapped(lambda l: l.price_unit * l.product_uom_qty))"/>
+                                                <t t-if="total_sold_qty > 0" t-set="avg_price"
+                                                   t-value="total_amount / total_sold_qty"/>
+                                                <t t-if="total_sold_qty == 0" t-set="avg_price" t-value="0"/>
+                                                <t t-set="total_margin" t-value="sum(sale_lines.mapped('margin'))"/>
+                                                <t t-set="total_price"
+                                                   t-value="total_sold_qty * (product.list_price)"/>
+
+                                                <tr>
+                                                    <td style="text-align:left;padding-left:10px; width:35%;height:auto;">
+                                                        <t t-esc="product.name"/>
+                                                    </td>
+                                                    <td style="text-align:right; width:13%;height:auto;">
+                                                         <t t-if="avg_price">
+                                                            <t t-esc="'{:.2f}'.format(avg_price)"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t>00.0</t>
+                                                        </t>
+                                                    </td>
+                                                    <td style="text-align:right; width:13%;height:auto;">
+                                                         <t t-if="total_sold_qty">
+                                                            <t t-esc="'{:.2f}'.format(total_sold_qty)"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t>0</t>
+                                                        </t>
+                                                    </td>
+                                                    <td style="text-align:right; width:13%;height:auto;">
+                                                         <t t-if="total_margin">
+                                                            <t t-esc="'{:.2f}'.format(total_margin)"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t>00.0</t>
+                                                        </t>
+                                                    </td>
+                                                    <td style="text-align:right; width:13%;height:auto;">
+                                                        <t t-esc="product.default_code or '-'"/>
+                                                    </td>
+                                                    <td style="text-align:right;padding-right:10px; width:13%;height:auto;">
+                                                        <t t-if="total_price">
+                                                            <t t-esc="'{:.2f}'.format(total_price)"/>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <t>0</t>
+                                                        </t>
+
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </t>
+    </template>
+</odoo>

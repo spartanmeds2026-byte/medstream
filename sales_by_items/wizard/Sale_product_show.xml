@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="sale_report_show_product_form" model="ir.ui.view">
+        <field name="name">show product</field>
+        <field name="model">product.show.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="product_ids" widget="many2many_tags"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Print Report"
+                            type="object"
+                            name="action_print_report"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+
+        </field>
+    </record>
+    <record id="action_product_custom" model="ir.actions.act_window">
+        <field name="name">show product</field>
+        <field name="res_model">product.show.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+            id="menu_product_show_wizard"
+            name="Sales By Product"
+            parent="sale.menu_sale_report"
+            action="action_product_custom"
+            sequence="15"
+    />
+</odoo>

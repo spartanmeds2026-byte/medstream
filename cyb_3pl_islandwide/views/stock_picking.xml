@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="islandwide_shipping_delivery_order_view" model="ir.ui.view">
+        <field name="name">islandwide_shipping_delivery_order_view</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!--<header position="inside">
+                <button name="action_create_product_on_islandwide" type="object" string="Create Product on Islandwide"
+                        class="oe_highlight"/>
+                <button name="islandwide_shipping_create_wimneworder" type="object"
+                        string="Create Wim Order on Islandwide"
+                        class="oe_highlight"/>
+            </header>-->
+            <page name="note" position="after">
+                <page string="IslandWide info" name="islandwide_info"><!-- invisible="carrier_id.delivery_type != 'islandwide_provider'" -->
+                    <group>
+                        <field name="islandwide_order_id" readonly="1"/>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!--<record id="view_picking_withcarrier_out_form_add_islandwide_order_id" model="ir.ui.view">
+        <field name="name">view_picking_withcarrier_out_form_add_islandwide_order_id</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='carrier_id']" position="after">
+                <field name="islandwide_order_id"/>&lt;!&ndash; invisible="carrier_id.delivery_type != 'islandwide_provider'" &ndash;&gt;
+            </xpath>
+
+        </field>
+    </record>-->
+</odoo>

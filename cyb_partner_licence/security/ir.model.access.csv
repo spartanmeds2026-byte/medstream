@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_res_partner_license,res_partner_license,model_res_partner_license,,1,1,1,1
+access_license_config,license_config,model_license_config,,1,1,1,1
+

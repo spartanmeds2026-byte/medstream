@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="email_template_expired_license" model="mail.template">
+        <field name="name">License Expired</field>
+        <field name="subject">License Expired</field>
+        <field name="model_id" ref="model_res_partner_license"/>
+        <field name="partner_to">${object.partner_id.email}</field>
+        <field name="email_from">${object.partner_id.user_id.email}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <h2>License Expired</h2>
+                <p>Dear <strong><t t-out="object.partner_id.name"/></strong>,</p>
+                <p>Your license <strong><t t-out="object.license_id.display_name"/></strong> has expired on <strong><t t-out="object.expiration_date"/></strong>.</p>
+                <p>Please upload a valid and updated license document within 30 days to avoid service disruption.
+                After this grace period, all pending shipments linked to your account will be automatically halted until a valid license is provided.</p>
+                <br/>
+                <p>We appreciate your prompt attention to this matter.</p>
+                <br/>
+                <p>Best regards,<br/></p>
+            </div>
+        </field>
+    </record>
+    <!--
+        <record id="email_template_blocked_customer_license" model="mail.template">
+            <field name="name">Blocked Customer - License Expired Over 30 Days</field>
+            <field name="subject">Customer Blocked Due to License Expiry</field>
+            <field name="model_id" ref="model_res_partner_license"/>
+            <field name="partner_to">${object.partner_id.email}</field>
+            <field name="email_from">${object.partner_id.user_id.email}</field>
+            <field name="body_html" type="html">
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2>Customer Blocked - License Expired</h2>
+                    <p>Dear <strong><t t-out="object.partner_id.name"/></strong>,</p>
+                    <p>Your license <strong><t t-out="object.license_id.display_name"/></strong> expired on <strong><t t-out="object.expiration_date"/></strong> and has now been overdue for more than 30 days.</p>
+                    <p>As a result, your account has been temporarily blocked from initiating new sales or processing pending orders.</p>
+                    <p>Please upload a valid, updated license document to restore access to our services. Once your license is verified, restrictions will be lifted automatically.</p>
+                    <br/>
+                    <p>Thank you for your understanding and immediate attention to this matter.</p>
+                    <br/>
+                    <p>Best regards,<br/></p>
+                </div>
+            </field>
+        </record>
+    -->
+
+</odoo>

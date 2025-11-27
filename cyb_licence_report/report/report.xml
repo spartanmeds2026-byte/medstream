@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <template id="report_pharma_license_template">
+        <t t-call="web.external_layout">
+            <t t-set="doc_ids" t-value="doc_ids"/>
+            <t t-set="docs" t-value="docs"/>
+            <main class="page">
+                <h2>Pharma Customers License Report</h2>
+                <table class="table table-sm mt16">
+                    <thead>
+                        <tr>
+                            <th><strong>Partner</strong></th>
+                            <th><strong>Country</strong></th>
+                            <th><strong>License Name</strong></th>
+                            <th><strong>Expiration Date</strong></th>
+                            <th><strong>Issue</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="docs" t-as="partner">
+                            <t t-foreach="partner.partner_license_ids" t-as="lic">
+                                <tr>
+                                  <td>
+                                      <a t-att-href="'%s/odoo/contacts/%s' % (
+                                          request.env['ir.config_parameter'].sudo().get_param('web.base.url'),
+                                          partner.id
+                                      )" target="_blank">
+                                        <t t-esc="partner.name"/>
+                                      </a>
+                                    </td>
+
+                                    <td><t t-esc="partner.country_id.name"/></td>
+                                    <td><t t-esc="lic.license_id.name"/></td>
+                                    <td><t t-esc="lic.expiration_date"/></td>
+                                    <td><t t-esc="lic.issue"/></td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+            </main>
+        </t>
+    </template>
+</odoo>

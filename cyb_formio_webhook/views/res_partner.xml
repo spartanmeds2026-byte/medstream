@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_partner_form_inherit_add_binary" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.credit.app</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="credit_app_filename" invisible="1"/>
+                <field name="credit_app_file" widget="binary" filename="credit_app_filename"/>
+
+                <field name="attachment_ids" widget="many2many_binary"/>
+            </xpath>
+
+            <xpath expr="//page[@name='internal_notes']" position="before">
+                <page string="Owner/Manager Details">
+                    <field name="owner_manager_ids">
+                        <list string="Owner/Manager" editable="bottom" create="false" delete="false">
+                            <field name="partner_id" column_invisible="1"/>
+                            <field name="name"/>
+                            <field name="phone"/>
+                            <field name="mobile"/>
+                            <field name="email"/>
+                            <field name="type"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

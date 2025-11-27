@@ -1,0 +1,66 @@
+<odoo>
+    <data>
+        <record id="view_product_template_tree_inherited" model="ir.ui.view">
+            <field name="name">product.template.tree.available</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_tree_view"/>
+            <field name="arch" type="xml">
+                <field name="qty_available" position="after">
+                    <field name="available_qty"/>
+                </field>
+            </field>
+        </record>
+
+
+        <record id="cyb_view_delivery_carrier_form" model="ir.ui.view">
+            <field name="name">cyb_view_delivery_carrier_form</field>
+            <field name="model">delivery.carrier</field>
+            <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form//group//field[@name='company_id']" position="after">
+                    <field name="is_trackable"/>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="cyb_view_move_form" model="ir.ui.view">
+            <field name="name">cyb_view_move_form</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet//div[@name='button_box']" position="inside">
+                    <button type="object" name="open_website_url" class="oe_stat_button" icon='fa-truck'
+                            string="Tracking"
+                            invisible="not carrier_tracking_url"/>
+                </xpath>
+                <xpath expr="//form//field[@name='invoice_date']" position="after">
+<!--                    <field name="x_studio_tracking_"/>-->
+                    <field name="carrier_tracking_url" invisible="1"/>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="cyb_customer_view_invoice_tree" model="ir.ui.view">
+            <field name="name">cyb_customer_view_invoice_tree</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_invoice_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button type="object" name="action_update_trackings_on_invoice" class="oe_highlight"
+                            string="Update Tracking"/>
+
+                </xpath>
+                <xpath expr="//list//field[@name='invoice_date_due']" position="after">
+<!--                    <field name="x_studio_tracking_"/>-->
+                    <button type="object" name="open_website_url" class="oe_stat_button" icon='fa-truck'
+                            string="Tracking"
+                            invisible="not carrier_tracking_url"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_pharma_license_wizard_form" model="ir.ui.view">
+        <field name="name">pharma.license.wizard.form</field>
+        <field name="model">pharma.license.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Pharma Customer Report">
+                <group>
+                    <field name="note" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_generate_report" type="object" class="btn-primary" string="Download Report"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_pharma_license_report_wizard" model="ir.actions.act_window">
+        <field name="name">Pharma Customer Report</field>
+        <field name="res_model">pharma.license.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_pharma_license_report_download"
+              name="Pharma Customer Report"
+              parent="contacts.menu_contacts"
+              action="cyb_licence_report.action_pharma_license_report_wizard"/>
+</odoo>

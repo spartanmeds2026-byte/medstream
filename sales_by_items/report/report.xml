@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="custom_Sale_report" model="ir.actions.report">
+        <field name="name">Sale report Item</field>
+        <field name="model">product.product</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sales_by_items.cyb_sale_pdf_report</field>
+        <field name="report_file">sales_by_items.cyb_sale_pdf_report</field>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="print_report_name">'product item - %s' % (object.name)</field>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="custom_Sale_Customer_report" model="ir.actions.report">
+        <field name="name">Sale report Customer</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sales_by_items.cyb_sale_customer_report</field>
+        <field name="report_file">sales_by_items.cyb_sale_customer_report</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="print_report_name">'Sale Customer Report - %s' % (object.name)</field>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="custom_Sale_Customer_cost_report" model="ir.actions.report">
+        <field name="name">Sale Customer Cost</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sales_by_items.cyb_sale_cost_report</field>
+        <field name="report_file">sales_by_items.cyb_sale_cost_report</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="print_report_name">'Sale Cost Report - %s' % (object.name)</field>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

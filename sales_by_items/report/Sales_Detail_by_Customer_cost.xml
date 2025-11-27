@@ -1,0 +1,122 @@
+<odoo>
+    <template id="cyb_sale_cost_report">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.external_layout">
+                <main>
+                    <div class="page">
+                        <section class="section">
+                            <div class="container">
+                                <div class="row py-4">
+                                    <div class="col-6">
+                                        <div class="Customer-data">
+                                            <h4>Customer Name</h4>
+                                            <p>
+                                                <t t-esc="o.partner_id.name"/>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <h4>Invoice no</h4>
+                                        <p>
+                                            <t t-if="o.invoice_ids">
+                                                <t t-esc="', '.join(o.invoice_ids.mapped('name'))"/>
+                                            </t>
+                                            <t t-else="-">
+                                                ---
+                                            </t>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <table class="table"
+                                               style="width:100%; font-family:sans-serif; border:none; border-collapse:collapse;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="text-align:center; width:5%;">#</th>
+                                                    <th style="text-align:left; width:30%;">Order Data</th>
+
+
+                                                    <th style="text-align:right; width:11%;">Price</th>
+                                                    <th style="text-align:right; width:11%;">Profit</th>
+                                                    <th style="text-align:right; width:11%;">Cost</th>
+                                                    <th style="text-align:right; width:11%;">Margin</th>
+                                                    <th style="text-align:right; width:11%;">Qty</th>
+                                                    <th style="text-align:right; width:11%;">SKU</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-set="qty" t-value="0"/>
+                                                <t t-set="Count" t-value="0"/>
+                                                <t t-set="Cost" t-value="0"/>
+                                                <t t-foreach="o.order_line" t-as="line">
+                                                    <t t-set="Count" t-value="Count + 1"/>
+                                                    <t t-set="line_total"
+                                                       t-value="line.product_uom_qty * line.price_unit"/>
+                                                    <t t-set="Cost" t-value="line.price_unit - line.purchase_price"/>
+                                                    <tr>
+                                                        <th style="text-align:center; width:5%;">
+                                                            <t t-esc="Count"/>
+                                                        </th>
+                                                        <th style="text-align:left; width:30%;">
+                                                            <t t-esc="line.product_id.name"/>
+                                                        </th>
+
+
+                                                        <th style="text-align:right; width:11%;">
+                                                            <t t-if=" line.price_unit">
+                                                                <t t-esc="'{:.2f}'.format( line.price_unit)"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t>0</t>
+                                                            </t>
+                                                        </th>
+                                                        <th style="text-align:right; width:11%;">
+                                                            <t t-if=" line.purchase_price">
+                                                                <t t-esc="'{:.2f}'.format( line.purchase_price)"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t>0</t>
+                                                            </t>
+                                                        </th>
+                                                        <th style="text-align:right; width:11%;">
+                                                            <t t-if="Cost">
+                                                                <t t-esc="'{:.2f}'.format(Cost)"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t>0</t>
+                                                            </t>
+                                                        </th>
+                                                        <th style="text-align:right; width:11%;">
+                                                            <t t-if=" line.margin">
+                                                                <t t-esc="'{:.2f}'.format( line.margin)"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t>0</t>
+                                                            </t>
+                                                        </th>
+                                                        <th style="text-align:right; width:11%;">
+                                                            <t t-if=" line.product_uom_qty">
+                                                                <t t-esc="'{:.2f}'.format( line.product_uom_qty)"/>
+                                                            </t>
+                                                            <t t-else="">
+                                                                <t>0</t>
+                                                            </t>
+                                                        </th>
+                                                        <th style="text-align:right; width:11%;">
+                                                            <t t-esc="line.product_id.default_code or '-'"/>
+                                                        </th>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </main>
+            </t>
+        </t>
+    </template>
+</odoo>
